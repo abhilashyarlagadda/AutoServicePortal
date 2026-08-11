@@ -2,24 +2,24 @@ package service;
 
 import model.Mechanic;
 
-import java.util.ArrayList;
-import java.util.List;
+import java.util.HashMap;
+import java.util.Map;
 
 public class MechanicService {
 
-    private List<Mechanic> mechanics;
+    private Map<Integer, Mechanic> mechanics;
 
     public MechanicService() {
-        mechanics = new ArrayList<>();
+        mechanics = new HashMap<>();
     }
 
     public void addMechanic(Mechanic mechanic) {
-        mechanics.add(mechanic);
+        mechanics.put(mechanic.getMechanicId(), mechanic);
         System.out.println("Mechanic added: " + mechanic.getName());
     }
 
     public Mechanic findBySpecialization(String specialization) {
-        for (Mechanic m : mechanics) {
+        for (Mechanic m : mechanics.values()) {
             if (m.getSpecialization().equalsIgnoreCase(specialization)) {
                 return m;
             }
@@ -27,7 +27,7 @@ public class MechanicService {
         return null;
     }
 
-    public List<Mechanic> getAllMechanics() {
+    public Map<Integer, Mechanic> getAllMechanics() {
         return mechanics;
     }
 
@@ -36,7 +36,8 @@ public class MechanicService {
             System.out.println("No mechanics registered.");
             return;
         }
-        for (Mechanic m : mechanics) {
+
+        for (Mechanic m : mechanics.values()) {
             m.displayDetails();
             System.out.println("-----------------------------");
         }

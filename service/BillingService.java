@@ -1,35 +1,37 @@
 package service;
 
-import java.util.ArrayList;
-import java.util.List;
+import java.util.HashMap;
+import java.util.Map;
 
 import model.Bill;
 
 public class BillingService {
 
-    private List<Bill> bills = new ArrayList<>();
+    private Map<Integer, Bill> bills = new HashMap<>();
     private int nextBillId = 1;
 
     public void generateBill(int requestId, String serviceType) {
 
         double amount = 0;
 
-        if(serviceType.equalsIgnoreCase("Oil Change")) {
+        if (serviceType.equalsIgnoreCase("Oil Change")) {
             amount = 1000;
         }
-        else if(serviceType.equalsIgnoreCase("General Service")) {
+        else if (serviceType.equalsIgnoreCase("General Service")) {
             amount = 2000;
         }
-        else if(serviceType.equalsIgnoreCase("Engine Repair")) {
+        else if (serviceType.equalsIgnoreCase("Engine Repair")) {
             amount = 5000;
         }
         else {
             amount = 500;
         }
 
-        Bill bill = new Bill(nextBillId++, requestId, amount);
+        int billId = nextBillId++;
 
-        bills.add(bill);
+        Bill bill = new Bill(billId, requestId, amount);
+
+        bills.put(billId, bill);
 
         System.out.println("Bill Generated Successfully.");
     }
@@ -41,7 +43,7 @@ public class BillingService {
             return;
         }
 
-        for (Bill bill : bills) {
+        for (Bill bill : bills.values()) {
             bill.displayDetails();
             System.out.println("----------------------");
         }

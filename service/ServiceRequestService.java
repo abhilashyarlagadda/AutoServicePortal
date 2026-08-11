@@ -1,17 +1,17 @@
 package service;
 
-import java.util.ArrayList;
-import java.util.List;
+import java.util.HashMap;
+import java.util.Map;
 
 import model.ServiceRequest;
 
 public class ServiceRequestService {
 
-    private List<ServiceRequest> requests = new ArrayList<>();
+    private Map<Integer, ServiceRequest> requests = new HashMap<>();
 
     public void addRequest(ServiceRequest request) {
 
-        requests.add(request);
+        requests.put(request.getRequestId(), request);
 
     }
 
@@ -22,7 +22,7 @@ public class ServiceRequestService {
             return;
         }
 
-        for (ServiceRequest request : requests) {
+        for (ServiceRequest request : requests.values()) {
             request.displayDetails();
             System.out.println("-------------------------");
         }
@@ -31,15 +31,13 @@ public class ServiceRequestService {
 
     public void completeRequest(int requestId) {
 
-        for (ServiceRequest request : requests) {
+        ServiceRequest request = requests.get(requestId);
 
-            if (request.getRequestId() == requestId) {
+        if (request != null) {
 
-                request.setStatus("Completed");
-                System.out.println("Service Completed.");
-                return;
-
-            }
+            request.setStatus("Completed");
+            System.out.println("Service Completed.");
+            return;
 
         }
 
@@ -47,8 +45,7 @@ public class ServiceRequestService {
 
     }
 
-    public List<ServiceRequest> getAllRequests() {
+    public Map<Integer, ServiceRequest> getAllRequests() {
         return requests;
     }
-
 }

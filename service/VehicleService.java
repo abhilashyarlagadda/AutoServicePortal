@@ -1,74 +1,68 @@
 package service;
 
-import java.util.ArrayList;
-import java.util.List;
+import java.util.HashMap;
+import java.util.Map;
 
 import exception.VehicleNotFoundException;
 import model.Vehicle;
 
 public class VehicleService {
 
-    private List<Vehicle> vehicles = new ArrayList<>();
+    // Vehicle ID -> Vehicle
+    private Map<Integer, Vehicle> vehiclesById = new HashMap<>();
+
+    // Vehicle Number -> Vehicle
+    private Map<String, Vehicle> vehiclesByNumber = new HashMap<>();
 
     public void addVehicle(Vehicle vehicle) {
 
-        vehicles.add(vehicle);
-        System.out.println("Vehicle Added Successfully.");
+        vehiclesById.put(vehicle.getVehicleId(), vehicle);
+        vehiclesByNumber.put(vehicle.getVehicleNumber().toLowerCase(), vehicle);
 
+        System.out.println("Vehicle Added Successfully.");
     }
 
     // Method Overloading - Search by Vehicle Number
     public Vehicle searchVehicle(String vehicleNumber)
             throws VehicleNotFoundException {
 
-        for (Vehicle vehicle : vehicles) {
+        Vehicle vehicle = vehiclesByNumber.get(vehicleNumber.toLowerCase());
 
-            if (vehicle.getVehicleNumber().equalsIgnoreCase(vehicleNumber)) {
-                return vehicle;
-            }
-
+        if (vehicle != null) {
+            return vehicle;
         }
 
         throw new VehicleNotFoundException("Vehicle Not Found.");
-
     }
 
     // Method Overloading - Search by Vehicle ID
     public Vehicle searchVehicle(int vehicleId)
             throws VehicleNotFoundException {
 
-        for (Vehicle vehicle : vehicles) {
+        Vehicle vehicle = vehiclesById.get(vehicleId);
 
-            if (vehicle.getVehicleId() == vehicleId) {
-                return vehicle;
-            }
-
+        if (vehicle != null) {
+            return vehicle;
         }
 
         throw new VehicleNotFoundException("Vehicle Not Found.");
-
     }
 
     public void viewVehicles() {
 
-        if (vehicles.isEmpty()) {
-
+        if (vehiclesById.isEmpty()) {
             System.out.println("No Vehicles Found.");
             return;
-
         }
 
-        for (Vehicle vehicle : vehicles) {
+        for (Vehicle vehicle : vehiclesById.values()) {
 
             vehicle.displayDetails();
             System.out.println("-------------------------");
-
         }
-
     }
 
-    public List<Vehicle> getAllVehicles() {
-        return vehicles;
+    public Map<Integer, Vehicle> getAllVehicles() {
+        return vehiclesById;
     }
-
 }
